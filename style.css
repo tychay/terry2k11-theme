@@ -196,6 +196,29 @@ padding: 0 2ex;
 clear: both;
 }
 
+/* FML photos in block posts (blog-sync writes [caption class="flimg"], so the
+   figure gets the .flimg box above): caption like the old .flimg .caption,
+   upright, small, left, grouped in <p> */
+.wp-caption.flimg img {
+display: block;
+margin: 0 auto;
+}
+.wp-caption.flimg .wp-caption-text {
+color: inherit;
+font-size: 0.7em;
+font-style: normal;
+line-height: 1.3em;
+margin: 0;
+padding: 1.15em 2ex .5em; /* with the 1em paragraph gap: 26px below the image, 8px above the box edge, as .flimg */
+text-align: left;
+}
+#content .wp-caption.flimg .wp-caption-text p {
+margin: 1em 0 0;
+}
+#content .wp-caption.flimg .wp-caption-text p:empty { /* wpautop leftovers */
+display: none;
+}
+
 /* mouseover controllers */
 #content ul.controller {
 	margin: 0;

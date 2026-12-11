@@ -9,6 +9,14 @@ function theme_enqueue_styles() {
     );
     */
 }
+// Scrawl enqueues this child stylesheet as scrawl-style with the WordPress
+// version; use the file's mtime so browsers fetch it again after a change.
+add_action( 'wp_enqueue_scripts', function () {
+    $styles = wp_styles();
+    if ( isset( $styles->registered['scrawl-style'] ) ) {
+        $styles->registered['scrawl-style']->ver = (string) filemtime( get_stylesheet_directory() . '/style.css' );
+    }
+}, 20 );
 
 /*
  * Flickr Media Library (+ Picturefill)
