@@ -147,6 +147,14 @@ a.commentary {
 font-style: italic;
 }
 
+/* Quote attribution as in print: its own line, right, smaller, upright (titles in it stay italic) */
+blockquote cite {
+    font-size: 0.8em;
+    font-style: normal;
+    line-height: 1.4;
+    margin-top: 0.4em;
+}
+
 blockquote.thought {
 font-style: italic;
 }

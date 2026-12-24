@@ -77,6 +77,37 @@ function terry2k_more_link( $more_link_element, $more_link_text ) {
 add_filter( 'the_content_more_link', 'terry2k_more_link', 10, 2 );
 
 /*
+ * Quote attributions
+ *
+ * Markdown has no way to write <cite>. In a Markdown block, a quote whose last
+ * line starts with a dash (— – --) has that line marked as the attribution:
+ *
+ *   > To be, or not to be
+ *   > — Hamlet
+ *
+ * becomes <blockquote><p>To be, or not to be<cite>—Hamlet</cite></p></blockquote>.
+ * A blank > line before the attribution gives the same result.
+ */
+function terry2k_quote_attribution( $html ) {
+	$dash = '(?:—|–|--|&mdash;|&ndash;|&#8212;|&#8211;)\s*';
+	$name = '((?:(?!<\/?p\b|<br|\n).)+)';
+	return preg_replace_callback(
+		'/(<\/p>\s*<p>|<p>|<br\s*\/?>\s*|\n)\s*' . $dash . $name . '<\/p>\s*<\/blockquote>/su',
+		function ( $m ) {
+			$name = trim( $m[2] );
+			// a tag opened before this line and closed in it (or the reverse): leave alone
+			if ( force_balance_tags( $name ) !== $name ) {
+				return $m[0];
+			}
+			$open = '<p>' === $m[1] ? '<p>' : '';
+			return $open . '<cite>—' . $name . "</cite></p>\n</blockquote>";
+		},
+		$html
+	) ?? $html;
+}
+add_filter( 'render_block_jetpack/markdown', 'terry2k_quote_attribution' );
+
+/*
  * TCCommentary
  */
 // Eliminate commentary's default stylesheet
